@@ -192,56 +192,117 @@ onMounted(() => run(async () => undefined))
 </template>
 
 <style scoped>
+/* card-base */
 .comments {
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
-  margin: 8px 0;
+  display: grid;
+  gap: var(--space-md);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  margin: 0 0 var(--space-md);
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-card);
 }
 
 .comments header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 blockquote {
-  margin: 4px 0;
-  padding-left: 8px;
-  border-left: 3px solid #f5c518;
-  color: #555;
+  margin: 0;
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--color-brand-yellow);
+  color: var(--color-slate);
+  font-size: 14px;
+}
+
+.draft {
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.resolved-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 400;
+  color: var(--color-slate);
 }
 
 .thread {
-  border-top: 1px solid #eee;
-  padding: 6px 0;
+  display: grid;
+  gap: var(--space-xs);
+  border-top: 1px solid var(--color-hairline-soft);
+  padding-top: var(--space-md);
+  justify-items: start;
 }
 
 .thread.resolved {
   opacity: 0.6;
 }
 
+.thread form {
+  width: 100%;
+}
+
 textarea {
   width: 100%;
-  min-height: 60px;
+  min-height: 88px;
 }
 
 .orphaned {
-  margin: 0;
   font-size: 12px;
-  color: #b54708;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-coral-dark);
+}
+
+.comment {
+  display: grid;
+  gap: var(--space-xxs);
+  width: 100%;
 }
 
 .comment p {
-  margin: 4px 0;
+  font-size: 14px;
+  color: var(--color-charcoal);
+}
+
+.comment strong {
+  color: var(--color-ink);
 }
 
 .comment .deleted {
-  color: #888;
+  color: var(--color-stone);
   font-style: italic;
 }
 
+.by {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-stone);
+}
+
+.comment-actions {
+  display: flex;
+  gap: var(--space-xxs);
+}
+
+/* button-link */
 .comment-actions button {
-  font-size: 12px;
-  margin-right: 4px;
+  border: none;
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  color: var(--color-brand-blue);
+  font-size: 13px;
+}
+
+.comment-actions button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-blue-pressed);
 }
 </style>

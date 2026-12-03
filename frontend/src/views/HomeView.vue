@@ -39,17 +39,97 @@ async function create() {
 </script>
 
 <template>
-  <template v-if="ready">
-    <h1>워크스페이스</h1>
-    <ul v-if="guestOnly.length > 0">
-      <li v-for="workspace in guestOnly" :key="workspace.id">
-        <RouterLink :to="`/w/${workspace.id}`">{{ workspace.name }}</RouterLink> (게스트)
-      </li>
-    </ul>
-    <form @submit.prevent="create">
-      <input v-model="name" name="workspace-name" placeholder="새 워크스페이스 이름" maxlength="100" required />
-      <button type="submit">워크스페이스 만들기</button>
+  <section v-if="ready" class="home">
+    <div class="page-head">
+      <span class="eyebrow">시작하기</span>
+      <h1>워크스페이스</h1>
+      <p class="lead">팀이 함께 쓰는 페이지를 모아 두는 곳입니다. 이름을 정하면 바로 첫 페이지를 만들 수 있습니다.</p>
+    </div>
+    <form class="create card" @submit.prevent="create">
+      <h3>새 워크스페이스</h3>
+      <div class="create-row">
+        <input v-model="name" name="workspace-name" placeholder="새 워크스페이스 이름" maxlength="100" required />
+        <button type="submit">워크스페이스 만들기</button>
+      </div>
       <p v-if="error" class="error">{{ error }}</p>
     </form>
-  </template>
+    <section v-if="guestOnly.length > 0" class="guest">
+      <h3>게스트로 참여한 워크스페이스</h3>
+      <ul class="guest-list">
+        <li v-for="workspace in guestOnly" :key="workspace.id">
+          <RouterLink :to="`/w/${workspace.id}`" class="guest-card">
+            <span class="guest-name">{{ workspace.name }}</span>
+            <span class="badge-tag">게스트</span>
+          </RouterLink>
+        </li>
+      </ul>
+    </section>
+  </section>
 </template>
+
+<style scoped>
+.home {
+  display: grid;
+  gap: var(--space-xxl);
+  max-width: 880px;
+  padding: var(--space-section-sm) 0;
+}
+
+.create {
+  gap: var(--space-md);
+}
+
+.create-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.create-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.guest {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.guest-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+/* industry-tile */
+.guest-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xl);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  transition: box-shadow var(--ease);
+}
+
+.guest-card:hover {
+  box-shadow: var(--shadow-subtle);
+}
+
+/* body-md-medium */
+.guest-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .create-row {
+    flex-direction: column;
+  }
+}
+</style>

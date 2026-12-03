@@ -139,3 +139,111 @@ onMounted(() => run(async () => undefined))
     <button type="button" @click="emit('close')">닫기</button>
   </div>
 </template>
+
+<style scoped>
+/* card-base 에 modal 그림자 */
+.share {
+  display: grid;
+  gap: var(--space-md);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  margin: 0 0 var(--space-md);
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-modal);
+  font-size: 14px;
+}
+
+.share-add {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.share-add input {
+  flex: 1;
+  min-width: 0;
+}
+
+.share-add select {
+  min-height: 44px;
+}
+
+.grants {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.grants:empty {
+  display: none;
+}
+
+.grants li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+
+.grants li:last-child {
+  border-bottom: none;
+}
+
+.grants li > span:first-child {
+  flex: 1;
+  color: var(--color-charcoal);
+}
+
+.restricted {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 400;
+  color: var(--color-slate);
+}
+
+.share-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.share-link h3,
+.share-link > p {
+  width: 100%;
+}
+
+.share-link > p {
+  color: var(--color-slate);
+}
+
+.share-link input[type='date'] {
+  height: 36px;
+  min-height: 36px;
+  font-size: 14px;
+  padding: var(--space-xxs) var(--space-sm);
+}
+
+.share-link input[type='date']:focus {
+  padding: calc(var(--space-xxs) - 1px) calc(var(--space-sm) - 1px);
+}
+
+.link-url {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.share > button:last-child {
+  justify-self: end;
+}
+</style>

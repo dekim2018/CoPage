@@ -333,6 +333,7 @@ onBeforeUnmount(() => {
 /* 블록 손잡이(BlockDragHandle)가 왼쪽 여백에 붙는다. */
 .editor-body {
   position: relative;
-  padding-left: 28px;
+  max-width: 860px;
+  padding-left: var(--space-xxl);
 }
 </style>

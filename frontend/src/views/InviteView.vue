@@ -44,21 +44,28 @@ async function accept() {
 
 <template>
   <main class="invite" data-testid="invite">
-    <template v-if="preview">
-      <h1>{{ preview.workspaceName }}</h1>
-      <p>{{ preview.email }} 으로 {{ preview.role }} 초대를 받았다.</p>
-      <p v-if="auth.user && auth.user.email !== preview.email" class="error">
-        지금 {{ auth.user.email }} 으로 로그인해 있다. 초대받은 이메일로 로그인해야 받을 수 있다.
-      </p>
-      <button type="button" :disabled="busy" @click="accept">참여하기</button>
-    </template>
-    <p v-if="error" class="error" role="alert">{{ error }}</p>
+    <div class="auth-card">
+      <template v-if="preview">
+        <span class="badge-tag">{{ preview.role }} 초대</span>
+        <h2>{{ preview.workspaceName }}</h2>
+        <p class="hint">{{ preview.email }} 으로 {{ preview.role }} 초대를 받았다.</p>
+        <p v-if="auth.user && auth.user.email !== preview.email" class="error">
+          지금 {{ auth.user.email }} 으로 로그인해 있다. 초대받은 이메일로 로그인해야 받을 수 있다.
+        </p>
+        <button type="button" class="btn-primary" :disabled="busy" @click="accept">참여하기</button>
+      </template>
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+    </div>
   </main>
 </template>
 
 <style scoped>
 .invite {
-  max-width: 480px;
-  margin: 64px auto;
+  padding: var(--space-section) var(--space-xxl);
+}
+
+.invite .auth-card {
+  gap: var(--space-md);
+  justify-items: start;
 }
 </style>

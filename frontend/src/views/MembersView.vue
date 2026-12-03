@@ -68,12 +68,15 @@ onMounted(() => run(async () => undefined))
 </script>
 
 <template>
-  <h1>멤버</h1>
+  <div class="page-head">
+    <h2>멤버</h2>
+    <p class="hint">워크스페이스에 속한 사람과 역할. 게스트는 공유받은 페이지만 본다.</p>
+  </div>
   <table class="members" data-testid="members">
     <tbody>
       <tr v-for="member in members" :key="member.userId" :data-email="member.email">
-        <td>{{ member.name }}</td>
-        <td>{{ member.email }}</td>
+        <td class="member-name">{{ member.name }}</td>
+        <td class="member-email">{{ member.email }}</td>
         <td>
           <select
             v-if="isOwner"
@@ -83,9 +86,9 @@ onMounted(() => run(async () => undefined))
           >
             <option v-for="option in roles" :key="option" :value="option">{{ option }}</option>
           </select>
-          <span v-else>{{ member.role }}</span>
+          <span v-else class="badge-tag">{{ member.role }}</span>
         </td>
-        <td>
+        <td class="member-action">
           <button v-if="isOwner" type="button" @click="run(() => workspaceApi.removeMember(workspaceId, member.userId))">
             내보내기
           </button>
@@ -93,17 +96,20 @@ onMounted(() => run(async () => undefined))
       </tr>
     </tbody>
   </table>
-  <form v-if="isOwner" @submit.prevent="add">
-    <input v-model="email" name="member-email" type="email" placeholder="가입한 사용자의 이메일" required />
-    <select v-model="role" aria-label="새 멤버 역할">
-      <option value="MEMBER">MEMBER</option>
-      <option value="GUEST">GUEST</option>
-    </select>
-    <button type="submit">넣기</button>
-  </form>
-  <section v-if="isOwner" class="invites">
-    <h2>초대</h2>
-    <form @submit.prevent="invite">
+  <section v-if="isOwner" class="block card">
+    <h3>멤버 넣기</h3>
+    <form class="inline" @submit.prevent="add">
+      <input v-model="email" name="member-email" type="email" placeholder="가입한 사용자의 이메일" required />
+      <select v-model="role" aria-label="새 멤버 역할">
+        <option value="MEMBER">MEMBER</option>
+        <option value="GUEST">GUEST</option>
+      </select>
+      <button type="submit">넣기</button>
+    </form>
+  </section>
+  <section v-if="isOwner" class="block card invites">
+    <h3>초대</h3>
+    <form class="inline" @submit.prevent="invite">
       <input v-model="inviteEmail" name="invite-email" type="email" placeholder="초대할 이메일" required />
       <select v-model="inviteRole" aria-label="초대 역할">
         <option value="MEMBER">MEMBER</option>
@@ -111,18 +117,87 @@ onMounted(() => run(async () => undefined))
       </select>
       <button type="submit">초대 링크 만들기</button>
     </form>
-    <p v-if="inviteLink" class="invite-link">
-      <strong v-if="inviteMailed" data-testid="invite-mailed">초대 메일을 보냈다. 메일이 오지 않으면 링크를 직접 건넨다.</strong>
-      <template v-else>이 링크를 초대한 사람에게 건넨다.</template> 그 이메일로 가입한 사람만 받을 수 있고 7일 뒤 만료된다. 지금만 볼 수 있다.
-      <input :value="inviteLink" readonly data-testid="invite-link" aria-label="초대 링크" />
-      <button type="button" @click="copyLink">복사</button>
-    </p>
-    <ul data-testid="pending-invites">
+    <div v-if="inviteLink" class="invite-link">
+      <p>
+        <strong v-if="inviteMailed" data-testid="invite-mailed">초대 메일을 보냈다. 메일이 오지 않으면 링크를 직접 건넨다.</strong>
+        <template v-else>이 링크를 초대한 사람에게 건넨다.</template> 그 이메일로 가입한 사람만 받을 수 있고 7일 뒤 만료된다. 지금만 볼 수 있다.
+      </p>
+      <div class="inline">
+        <input :value="inviteLink" readonly data-testid="invite-link" aria-label="초대 링크" />
+        <button type="button" @click="copyLink">복사</button>
+      </div>
+    </div>
+    <ul class="pending" data-testid="pending-invites">
       <li v-for="pending in invites" :key="pending.id" :data-email="pending.email">
-        {{ pending.email }} ({{ pending.role }})
+        <span>{{ pending.email }}</span>
+        <span class="badge-tag yellow">{{ pending.role }}</span>
         <button type="button" @click="run(() => workspaceApi.revokeInvite(workspaceId, pending.id))">취소</button>
       </li>
     </ul>
   </section>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
 </template>
+
+<style scoped>
+.member-name {
+  font-weight: 500;
+}
+
+.member-email {
+  color: var(--color-slate);
+}
+
+.member-action {
+  text-align: right;
+}
+
+.block {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.inline input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.inline select {
+  min-height: 44px;
+}
+
+/* badge-tag-yellow 의 바탕 */
+.invite-link {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-yellow);
+  font-size: 14px;
+  color: var(--color-charcoal);
+}
+
+.pending {
+  list-style: none;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.pending li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 14px;
+}
+
+.pending li span:first-child {
+  flex: 1;
+}
+</style>
