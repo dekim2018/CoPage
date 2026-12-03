@@ -141,16 +141,23 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 5;
   cursor: grab;
-  color: #999;
+  color: var(--color-muted);
   user-select: none;
-  line-height: 1.6;
+  line-height: 1.5;
+  padding: 0 var(--space-xxs);
+  border-radius: var(--radius-xs);
+}
+
+.drag-handle:hover {
+  background: var(--color-hairline-soft);
+  color: var(--color-steel);
 }
 
 .drop-line {
   position: absolute;
   z-index: 5;
   height: 2px;
-  background: #4f7cff;
+  background: var(--color-brand-blue);
   pointer-events: none;
 }
 </style>

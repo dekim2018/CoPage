@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError } from '../api/http'
+import AuthIntro from '../components/AuthIntro.vue'
 import OAuthButtons from '../components/OAuthButtons.vue'
 import { useAuth } from '../stores/auth'
 
@@ -24,13 +25,29 @@ async function submit() {
 </script>
 
 <template>
-  <h1>로그인</h1>
-  <form @submit.prevent="submit">
-    <input v-model="email" name="email" type="email" placeholder="이메일" autocomplete="username" required />
-    <input v-model="password" name="password" type="password" placeholder="비밀번호" autocomplete="current-password" required />
-    <button type="submit">로그인</button>
-    <p v-if="error" class="error">{{ error }}</p>
-  </form>
-  <OAuthButtons />
-  <p><RouterLink :to="{ path: '/signup', query: route.query }">가입하기</RouterLink></p>
+  <section class="auth">
+    <AuthIntro />
+    <div class="auth-card">
+      <div class="page-head">
+        <h2>로그인</h2>
+        <p class="hint">다시 만나서 반갑습니다.</p>
+      </div>
+      <form @submit.prevent="submit">
+        <label>
+          이메일
+          <input v-model="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required />
+        </label>
+        <label>
+          비밀번호
+          <input v-model="password" name="password" type="password" placeholder="비밀번호" autocomplete="current-password" required />
+        </label>
+        <button type="submit">로그인</button>
+        <p v-if="error" class="error">{{ error }}</p>
+      </form>
+      <OAuthButtons />
+      <p class="auth-switch">
+        계정이 없으면 <RouterLink :to="{ path: '/signup', query: route.query }">가입하기</RouterLink>
+      </p>
+    </div>
+  </section>
 </template>

@@ -83,14 +83,16 @@ function switchTo(event: Event) {
             {{ page.title || '제목 없음' }}
           </RouterLink>
         </section>
-        <button v-if="canCreate" type="button" class="new-page" @click="createRoot">새 페이지</button>
+        <button v-if="canCreate" type="button" class="new-page" @click="createRoot"><span aria-hidden="true">+</span> 새 페이지</button>
         <PageTree :workspace-id="workspaceId" :parent-id="null" />
         <p v-if="store.moveError" class="error" data-testid="move-error">{{ store.moveError }}</p>
-        <RouterLink v-if="canCreate" :to="`/w/${workspaceId}/members`" class="members-link">멤버</RouterLink>
-        <RouterLink v-if="canCreate" :to="`/w/${workspaceId}/trash`" class="members-link">휴지통</RouterLink>
-        <!-- create 가 없으면 첫 화면이 곧바로 내 워크스페이스로 되돌려 보낸다 -->
-        <RouterLink :to="{ path: '/', query: { create: '1' } }" class="members-link">워크스페이스 만들기</RouterLink>
-        <RouterLink :to="`/w/${workspaceId}/profile`" class="members-link" data-testid="profile-link">내 프로필</RouterLink>
+        <nav class="sidebar-links">
+          <RouterLink v-if="canCreate" :to="`/w/${workspaceId}/members`" class="members-link">멤버</RouterLink>
+          <RouterLink v-if="canCreate" :to="`/w/${workspaceId}/trash`" class="members-link">휴지통</RouterLink>
+          <!-- create 가 없으면 첫 화면이 곧바로 내 워크스페이스로 되돌려 보낸다 -->
+          <RouterLink :to="{ path: '/', query: { create: '1' } }" class="members-link">워크스페이스 만들기</RouterLink>
+          <RouterLink :to="`/w/${workspaceId}/profile`" class="members-link" data-testid="profile-link">내 프로필</RouterLink>
+        </nav>
       </template>
     </aside>
     <section class="content">

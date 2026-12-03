@@ -91,25 +91,33 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* 떠 있는 메뉴: modal 그림자 */
 .mention-menu {
   position: fixed;
   z-index: 20;
   min-width: 160px;
+  max-height: 280px;
+  overflow-y: auto;
   margin: 0;
-  padding: 4px 0;
+  padding: var(--space-xxs);
   list-style: none;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  font-size: 14px;
 }
 
 .mention-menu li {
-  padding: 6px 12px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
+  color: var(--color-charcoal);
 }
 
 .mention-menu li.active {
-  background: #eef2ff;
+  background: var(--color-surface-pricing-featured);
+  color: var(--color-brand-blue);
+  font-weight: 500;
 }
 </style>

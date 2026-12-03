@@ -37,8 +37,11 @@ async function save() {
 </script>
 
 <template>
-  <h1>내 프로필</h1>
-  <form class="profile" data-testid="profile" @submit.prevent="save">
+  <div class="page-head">
+    <h2>내 프로필</h2>
+    <p class="hint">바꾼 내용은 다음에 여는 페이지부터 다른 사람에게 보인다.</p>
+  </div>
+  <form class="profile card" data-testid="profile" @submit.prevent="save">
     <label>
       이름
       <input v-model="name" maxlength="50" required data-testid="profile-name" />
@@ -63,3 +66,50 @@ async function save() {
     <p v-if="error" class="error">{{ error }}</p>
   </form>
 </template>
+
+<style scoped>
+.profile {
+  gap: var(--space-xl);
+  max-width: 440px;
+  justify-items: start;
+}
+
+.profile label {
+  width: 100%;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border: 0;
+  padding: 0;
+}
+
+.colors legend {
+  width: 100%;
+}
+
+/* 원형 단추. 바탕은 사용자가 고를 커서 색 */
+.swatch {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+}
+
+.swatch.selected {
+  border-color: var(--color-ink);
+  outline: 2px solid var(--color-canvas);
+  outline-offset: -4px;
+}
+
+.saved {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-primary);
+}
+</style>
