@@ -16,15 +16,15 @@
       <div class="mockup-body">
         <p class="mockup-title">주간 회의</p>
         <p class="mockup-line">
-          이번 주 배포 일정을 정리한다<span class="caret teal"><span>지민</span></span>
+          이번 주 배포 일정을 정리한다<span class="caret card-1"><span>지민</span></span>
         </p>
         <p class="mockup-line short">
-          검토할 문서 두 건<span class="caret coral"><span>서연</span></span>
+          검토할 문서 두 건<span class="caret card-2"><span>서연</span></span>
         </p>
         <div class="notes">
-          <div class="note rose">결정한 것</div>
-          <div class="note teal">할 일 3개</div>
-          <div class="note orange">질문</div>
+          <div class="note card-1">결정한 것</div>
+          <div class="note card-2">할 일 3개</div>
+          <div class="note card-3">질문</div>
         </div>
       </div>
     </div>
@@ -102,20 +102,20 @@
   white-space: nowrap;
 }
 
-.caret.teal {
-  border-color: var(--color-moss-dark);
+.caret.card-1 {
+  border-color: var(--card-1-text);
 }
 
-.caret.teal span {
-  background: var(--color-moss-dark);
+.caret.card-1 span {
+  background: var(--card-1-text);
 }
 
-.caret.coral {
-  border-color: var(--color-coral-dark);
+.caret.card-2 {
+  border-color: var(--card-2-text);
 }
 
-.caret.coral span {
-  background: var(--color-coral-dark);
+.caret.card-2 span {
+  background: var(--card-2-text);
 }
 
 .notes {
@@ -132,19 +132,21 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--color-ink-deep);
 }
 
-.note.rose {
-  background: var(--color-rose-light);
+.note.card-1 {
+  background: var(--card-1-bg);
+  color: var(--card-1-text);
 }
 
-.note.teal {
-  background: var(--color-teal-light);
+.note.card-2 {
+  background: var(--card-2-bg);
+  color: var(--card-2-text);
 }
 
-.note.orange {
-  background: var(--color-brand-orange-light);
+.note.card-3 {
+  background: var(--card-3-bg);
+  color: var(--card-3-text);
 }
 
 @media (max-width: 767px) {

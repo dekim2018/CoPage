@@ -110,6 +110,6 @@ async function save() {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--color-moss-dark);
+  color: var(--color-primary);
 }
 </style>

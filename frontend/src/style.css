@@ -6,45 +6,58 @@
 
 /* ───────── 토큰 (DESIGN.md) ───────── */
 :root {
-  /* colors */
-  --color-primary: #1c1c1e;
+  /* colors: CoPage 고유 팔레트 (숲과 라임). 색 값은 이 블록에만 쓴다. */
+  --color-bg: #ffffff;
+  --color-sidebar: #f3f6f2;
+  --color-surface-hover: #e6eee3;
+  --color-border: #e2e8e0;
+  --color-border-strong: #c9d3c5;
+  --color-text: #1b2420;
+  --color-text-muted: #5f6b64;
+  --color-primary: #1f4d3a;
+  --color-primary-hover: #163a2b;
   --color-on-primary: #ffffff;
-  --color-brand-yellow: #ffd02f;
-  --color-brand-yellow-deep: #fcb900;
-  --color-yellow-light: #fff4c4;
-  --color-yellow-dark: #746019;
-  --color-brand-blue: #4262ff;
-  --color-blue-450: #5b76fe;
-  --color-blue-pressed: #2a41b6;
-  --color-brand-coral: #ff9999;
-  --color-coral-light: #ffc6c6;
-  --color-coral-dark: #600000;
-  --color-brand-rose: #ffd8f4;
-  --color-rose-light: #fde0f0;
-  --color-brand-teal: #0fbcb0;
-  --color-teal-light: #c3faf5;
-  --color-moss-dark: #187574;
-  --color-brand-orange-light: #ffe6cd;
-  --color-brand-red: #fbd4d4;
-  --color-brand-red-dark: #e3c5c5;
-  --color-success-accent: #00b473;
-  --color-canvas: #ffffff;
-  --color-surface: #f7f8fa;
-  --color-surface-soft: #fafbfc;
-  --color-surface-yellow: #fff8e0;
-  --color-surface-pricing-featured: #f5f3ff;
-  --color-hairline: #e0e2e8;
-  --color-hairline-soft: #eef0f3;
-  --color-hairline-strong: #c7cad5;
-  --color-ink-deep: #050038;
-  --color-ink: #1c1c1e;
-  --color-charcoal: #2c2c34;
-  --color-slate: #555a6a;
-  --color-steel: #6b6f7e;
-  --color-stone: #8e91a0;
-  --color-muted: #a5a8b5;
-  --color-on-dark: #ffffff;
-  --color-on-dark-muted: #a5a8b5;
+  --color-accent: #b8e04a;
+  --color-on-accent: #1f4d3a;
+  --color-link: #2c6e4f;
+  --card-1-bg: #e6f2dc;
+  --card-1-text: #2c5a1e;
+  --card-2-bg: #fff0d4;
+  --card-2-text: #7a4b00;
+  --card-3-bg: #e1eef3;
+  --card-3-text: #1d4a5c;
+
+  /* 기능 색: 팔레트와 상관없이 원래 값을 지킨다 (댓글 하이라이트, 오류, 경고) */
+  --color-comment-bg: #fff3c4;
+  --color-comment-line: #f5c518;
+  --color-danger: #b42318;
+  --color-danger-bg: #fbd4d4;
+  --color-danger-border: #e3c5c5;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #f5c26b;
+
+  /* 예전 토큰 이름. 컴포넌트를 덜 고치려고 남긴 별칭이며 값은 위 토큰을 가리킨다. 새 코드는 위 이름을 쓴다. */
+  --color-canvas: var(--color-bg);
+  --color-surface: var(--color-sidebar);
+  --color-surface-soft: var(--color-sidebar);
+  --color-surface-pricing-featured: var(--color-surface-hover);
+  --color-hairline: var(--color-border);
+  --color-hairline-soft: var(--color-border);
+  --color-hairline-strong: var(--color-border-strong);
+  --color-ink: var(--color-text);
+  --color-charcoal: var(--color-text);
+  --color-slate: var(--color-text-muted);
+  --color-steel: var(--color-text-muted);
+  --color-stone: var(--color-text-muted);
+  --color-muted: var(--color-text-muted);
+  --color-brand-blue: var(--color-link);
+  --color-blue-pressed: var(--color-primary);
+  --color-surface-yellow: var(--card-2-bg);
+  --color-yellow-dark: var(--card-2-text);
+  --color-coral-light: var(--color-danger-bg);
+  --color-coral-dark: var(--color-danger);
+  --color-brand-red: var(--color-danger-bg);
+  --color-brand-red-dark: var(--color-danger-border);
 
   /* spacing */
   --space-xxs: 4px;
@@ -71,11 +84,11 @@
   --radius-feature: 32px;
   --radius-full: 9999px;
 
-  /* elevation */
-  --shadow-subtle: rgba(5, 0, 56, 0.04) 0px 1px 2px 0px;
-  --shadow-card: rgba(5, 0, 56, 0.06) 0px 4px 12px 0px;
-  --shadow-mockup: rgba(5, 0, 56, 0.08) 0px 12px 32px -4px;
-  --shadow-modal: rgba(5, 0, 56, 0.12) 0px 16px 48px -8px;
+  /* elevation: 그림자 색은 --color-text 의 투명 값 */
+  --shadow-subtle: rgba(27, 36, 32, 0.04) 0px 1px 2px 0px;
+  --shadow-card: rgba(27, 36, 32, 0.06) 0px 4px 12px 0px;
+  --shadow-mockup: rgba(27, 36, 32, 0.08) 0px 12px 32px -4px;
+  --shadow-modal: rgba(27, 36, 32, 0.12) 0px 16px 48px -8px;
 
   /* typography: Roobert PRO 가 없으면 DESIGN.md 의 대체 글꼴 순서를 따른다 */
   --font-sans: 'Roobert PRO', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -160,7 +173,7 @@ ul {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-blue);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -190,7 +203,7 @@ button:hover:not(:disabled) {
 }
 
 button:active:not(:disabled) {
-  background: var(--color-hairline-soft);
+  background: var(--color-surface-hover);
 }
 
 button:disabled {
@@ -211,14 +224,14 @@ button[type='submit'],
 
 button[type='submit']:hover:not(:disabled),
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-charcoal);
-  border-color: var(--color-charcoal);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 button[type='submit']:active:not(:disabled),
 .btn-primary:active:not(:disabled) {
-  background: var(--color-charcoal);
-  border-color: var(--color-charcoal);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 button[type='submit']:disabled,
@@ -295,7 +308,7 @@ input:not([type='checkbox']):not([type='radio']):focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border: 2px solid var(--color-brand-blue);
+  border: 2px solid var(--color-primary);
   padding: calc(var(--space-sm) - 1px) calc(var(--space-md) - 1px);
 }
 
@@ -338,7 +351,7 @@ input[type='checkbox'] {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--color-brand-blue);
+  accent-color: var(--color-primary);
 }
 
 label {
@@ -417,15 +430,15 @@ form {
   line-height: 1.4;
 }
 
-/* 노란색은 워드마크에만 쓴다 */
+/* 라임(accent)은 워드마크와 작은 강조 점에만 쓴다 */
 .brand-mark {
   display: inline-grid;
   place-items: center;
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: var(--color-brand-yellow);
-  color: var(--color-primary);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 18px;
   font-weight: 600;
   line-height: 1;
@@ -592,8 +605,8 @@ main {
 
 .new-page:hover:not(:disabled),
 .new-page:active:not(:disabled) {
-  background: var(--color-charcoal);
-  border-color: var(--color-charcoal);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .sidebar-links {
@@ -612,12 +625,12 @@ main {
 }
 
 .members-link:hover {
-  background: var(--color-hairline-soft);
+  background: var(--color-surface-hover);
   color: var(--color-ink);
 }
 
 .members-link.router-link-active {
-  background: var(--color-canvas);
+  background: var(--color-surface-hover);
   color: var(--color-ink);
 }
 
@@ -646,11 +659,11 @@ main {
 }
 
 .tree-row:hover {
-  background: var(--color-hairline-soft);
+  background: var(--color-surface-hover);
 }
 
 .tree-row.active {
-  background: var(--color-canvas);
+  background: var(--color-surface-hover);
   box-shadow: var(--shadow-subtle);
 }
 
@@ -707,11 +720,11 @@ main {
 
 /* 사이드바에서 페이지를 끌어 옮길 때 놓일 자리 (W-3) */
 .tree-row.drop-before {
-  box-shadow: inset 0 2px 0 var(--color-brand-blue);
+  box-shadow: inset 0 2px 0 var(--color-primary);
 }
 
 .tree-row.drop-after {
-  box-shadow: inset 0 -2px 0 var(--color-brand-blue);
+  box-shadow: inset 0 -2px 0 var(--color-primary);
 }
 
 .tree-row.drop-inside {
@@ -748,7 +761,7 @@ main {
 }
 
 .shortcuts a:hover {
-  background: var(--color-hairline-soft);
+  background: var(--color-surface-hover);
 }
 
 /* 검색 (F-1, D-47) */
@@ -874,20 +887,20 @@ main {
 }
 
 .editor-head .status[data-status='saved']::before {
-  background: var(--color-success-accent);
+  background: var(--color-accent);
 }
 
 .editor-head .status[data-status='saving']::before {
-  background: var(--color-brand-blue);
+  background: var(--color-primary);
 }
 
 .editor-head .status[data-status='offline'] {
-  background: var(--color-surface-yellow);
-  color: var(--color-yellow-dark);
+  background: var(--color-warning-bg);
+  color: var(--color-text);
 }
 
 .editor-head .status[data-status='offline']::before {
-  background: var(--color-yellow-dark);
+  background: var(--color-warning-border);
 }
 
 .editor-head .status[data-status='error'] {
@@ -917,8 +930,8 @@ main {
 
 .share-button:hover:not(:disabled),
 .share-button:active:not(:disabled) {
-  background: var(--color-charcoal);
-  border-color: var(--color-charcoal);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 /* button-icon-circular */
@@ -935,7 +948,7 @@ main {
 }
 
 .favorite-toggle[aria-pressed='true'] {
-  color: var(--color-brand-yellow-deep);
+  color: var(--color-primary);
 }
 
 .peers {
@@ -1121,7 +1134,7 @@ main {
 
 /* 콜아웃은 붙임쪽지 색 (brand-orange-light) */
 .ProseMirror .callout {
-  background: var(--color-brand-orange-light);
+  background: var(--card-2-bg);
   border-radius: var(--radius-lg);
   padding: var(--space-md) var(--space-lg);
 }
@@ -1156,7 +1169,7 @@ main {
 }
 
 .ProseMirror .divider.ProseMirror-selectednode hr {
-  border-top-color: var(--color-brand-blue);
+  border-top-color: var(--color-primary);
 }
 
 /* 남의 커서. 색은 그 사람이 고른 색 */
@@ -1188,7 +1201,8 @@ main {
 .lost {
   display: grid;
   gap: var(--space-xs);
-  background: var(--color-brand-orange-light);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
   border-radius: var(--radius-lg);
   padding: var(--space-md) var(--space-lg);
   margin: 0 0 var(--space-md);
@@ -1213,8 +1227,8 @@ main {
 
 /* 댓글이 달린 글자와 멘션 (C-1, C-4, D-46) */
 .comment-mark {
-  background: var(--color-yellow-light);
-  border-bottom: 2px solid var(--color-brand-yellow);
+  background: var(--color-comment-bg);
+  border-bottom: 2px solid var(--color-comment-line);
 }
 
 .mention-mark {

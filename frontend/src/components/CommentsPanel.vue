@@ -213,7 +213,7 @@ onMounted(() => run(async () => undefined))
 blockquote {
   margin: 0;
   padding-left: var(--space-sm);
-  border-left: 3px solid var(--color-brand-yellow);
+  border-left: 3px solid var(--color-comment-line);
   color: var(--color-slate);
   font-size: 14px;
 }

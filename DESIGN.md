@@ -1,49 +1,35 @@
 ---
 version: alpha
-name: Miro-design-analysis
-description: Miro presents itself as the AI-powered visual workspace through a confident, almost playful brand voice — anchored by its signature canary yellow ({colors.brand-yellow}) wordmark over white canvas, broken open by colorful pastel feature tints (rose, teal, coral, orange, mint) that echo the actual sticky-note color palette used on the live whiteboard. Black-pill primary buttons dominate marketing, real Miro-board mockups serve as feature illustrations, and a 4-tier pricing grid leads into a dense comparison table. Roobert PRO carries display headlines; the system supports homepage, pricing, AI Workflows product page, agile vertical, and customer stories surfaces.
+name: CoPage-forest-lime
+description: "CoPage design system using the CoPage 고유 팔레트(숲과 라임): forest-green primary actions and a lime accent on a white canvas, with three soft feature-card tints (leaf, sand, mist). Layout, typography, spacing, shapes and components follow the sections below."
 
 colors:
-  primary: "#1c1c1e"
+  bg: "#ffffff"
+  sidebar: "#f3f6f2"
+  surface-hover: "#e6eee3"
+  border: "#e2e8e0"
+  border-strong: "#c9d3c5"
+  text: "#1b2420"
+  text-muted: "#5f6b64"
+  primary: "#1f4d3a"
+  primary-hover: "#163a2b"
   on-primary: "#ffffff"
-  brand-yellow: "#ffd02f"
-  brand-yellow-deep: "#fcb900"
-  yellow-light: "#fff4c4"
-  yellow-dark: "#746019"
-  brand-blue: "#4262ff"
-  blue-450: "#5b76fe"
-  blue-pressed: "#2a41b6"
-  brand-coral: "#ff9999"
-  coral-light: "#ffc6c6"
-  coral-dark: "#600000"
-  brand-rose: "#ffd8f4"
-  rose-light: "#fde0f0"
-  brand-pink: "#fde0f0"
-  brand-teal: "#0fbcb0"
-  teal-light: "#c3faf5"
-  moss-dark: "#187574"
-  brand-orange-light: "#ffe6cd"
-  brand-red: "#fbd4d4"
-  brand-red-dark: "#e3c5c5"
-  success-accent: "#00b473"
-  canvas: "#ffffff"
-  surface: "#f7f8fa"
-  surface-soft: "#fafbfc"
-  surface-yellow: "#fff8e0"
-  surface-pricing-featured: "#f5f3ff"
-  hairline: "#e0e2e8"
-  hairline-soft: "#eef0f3"
-  hairline-strong: "#c7cad5"
-  ink-deep: "#050038"
-  ink: "#1c1c1e"
-  charcoal: "#2c2c34"
-  slate: "#555a6a"
-  steel: "#6b6f7e"
-  stone: "#8e91a0"
-  muted: "#a5a8b5"
-  on-dark: "#ffffff"
-  on-dark-muted: "#a5a8b5"
-  footer-bg: "#1c1c1e"
+  accent: "#b8e04a"
+  on-accent: "#1f4d3a"
+  link: "#2c6e4f"
+  card-1-bg: "#e6f2dc"
+  card-1-text: "#2c5a1e"
+  card-2-bg: "#fff0d4"
+  card-2-text: "#7a4b00"
+  card-3-bg: "#e1eef3"
+  card-3-text: "#1d4a5c"
+  comment-bg: "#fff3c4"
+  comment-line: "#f5c518"
+  danger: "#b42318"
+  danger-bg: "#fbd4d4"
+  danger-border: "#e3c5c5"
+  warning-bg: "#fffbeb"
+  warning-border: "#f5c26b"
 
 typography:
   hero-display:
@@ -176,184 +162,184 @@ components:
     rounded: "{rounded.full}"
     padding: "12px 24px"
   button-primary-pressed:
-    backgroundColor: "{colors.charcoal}"
+    backgroundColor: "{colors.primary-hover}"
     textColor: "{colors.on-primary}"
   button-primary-disabled:
-    backgroundColor: "{colors.hairline}"
-    textColor: "{colors.muted}"
+    backgroundColor: "{colors.border}"
+    textColor: "{colors.text-muted}"
   button-yellow:
-    backgroundColor: "{colors.brand-yellow}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.primary}"
     typography: "{typography.button-md}"
     rounded: "{rounded.full}"
     padding: "12px 24px"
   button-blue:
-    backgroundColor: "{colors.brand-blue}"
+    backgroundColor: "{colors.link}"
     textColor: "{colors.on-primary}"
     typography: "{typography.button-md}"
     rounded: "{rounded.full}"
     padding: "12px 24px"
   button-secondary:
     backgroundColor: "transparent"
-    textColor: "{colors.ink}"
+    textColor: "{colors.text}"
     typography: "{typography.button-md}"
     rounded: "{rounded.full}"
     padding: "12px 24px"
-    border: "1px solid {colors.hairline-strong}"
+    border: "1px solid {colors.border-strong}"
   button-on-dark:
-    backgroundColor: "{colors.on-dark}"
+    backgroundColor: "{colors.on-primary}"
     textColor: "{colors.primary}"
     typography: "{typography.button-md}"
     rounded: "{rounded.full}"
     padding: "12px 24px"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.ink}"
+    textColor: "{colors.text}"
     typography: "{typography.button-md}"
     rounded: "{rounded.md}"
     padding: "8px 12px"
   button-link:
     backgroundColor: "transparent"
-    textColor: "{colors.brand-blue}"
+    textColor: "{colors.link}"
     typography: "{typography.body-sm-medium}"
     padding: "0"
   button-icon-circular:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     rounded: "{rounded.full}"
     size: 36px
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   card-base:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xl}"
     padding: "{spacing.xl}"
-    border: "1px solid {colors.hairline-soft}"
+    border: "1px solid {colors.border}"
   card-feature:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xxxl}"
     padding: "{spacing.xxl}"
-    border: "1px solid {colors.hairline-soft}"
+    border: "1px solid {colors.border}"
   card-feature-yellow:
-    backgroundColor: "{colors.brand-yellow}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.primary}"
     rounded: "{rounded.xxxl}"
     padding: "{spacing.xxl}"
   card-feature-coral:
-    backgroundColor: "{colors.coral-light}"
+    backgroundColor: "{colors.card-1-bg}"
     textColor: "{colors.primary}"
     rounded: "{rounded.xxxl}"
     padding: "{spacing.xxl}"
   card-feature-teal:
-    backgroundColor: "{colors.teal-light}"
+    backgroundColor: "{colors.card-2-bg}"
     textColor: "{colors.primary}"
     rounded: "{rounded.xxxl}"
     padding: "{spacing.xxl}"
   card-feature-rose:
-    backgroundColor: "{colors.rose-light}"
+    backgroundColor: "{colors.card-3-bg}"
     textColor: "{colors.primary}"
     rounded: "{rounded.xxxl}"
     padding: "{spacing.xxl}"
   card-customer-story:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xxxl}"
     padding: "0"
-    border: "1px solid {colors.hairline-soft}"
+    border: "1px solid {colors.border}"
   card-stat:
     backgroundColor: "transparent"
-    textColor: "{colors.ink}"
+    textColor: "{colors.text}"
     typography: "{typography.stat-display}"
     padding: "{spacing.lg}"
   pricing-card:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xl}"
     padding: "{spacing.xxl}"
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   pricing-card-featured:
-    backgroundColor: "{colors.surface-pricing-featured}"
+    backgroundColor: "{colors.surface-hover}"
     rounded: "{rounded.xl}"
     padding: "{spacing.xxl}"
-    border: "2px solid {colors.brand-blue}"
+    border: "2px solid {colors.link}"
   pricing-card-enterprise:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.xl}"
     padding: "{spacing.xxl}"
   text-input:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     typography: "{typography.body-md}"
     rounded: "{rounded.md}"
     padding: "{spacing.sm} {spacing.md}"
-    border: "1px solid {colors.hairline-strong}"
+    border: "1px solid {colors.border-strong}"
     height: 44px
   text-input-focused:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    border: "2px solid {colors.brand-blue}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
+    border: "2px solid {colors.primary}"
   search-pill:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.steel}"
+    backgroundColor: "{colors.sidebar}"
+    textColor: "{colors.text-muted}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: "{spacing.xs} {spacing.md}"
     height: 40px
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   filter-dropdown:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     typography: "{typography.body-sm-medium}"
     rounded: "{rounded.full}"
     padding: "{spacing.xs} {spacing.md}"
-    border: "1px solid {colors.hairline-strong}"
+    border: "1px solid {colors.border-strong}"
   pill-tab:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.steel}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text-muted}"
     typography: "{typography.body-sm-medium}"
     rounded: "{rounded.full}"
     padding: "{spacing.xs} {spacing.md}"
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   pill-tab-active:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.full}"
     border: "1px solid {colors.primary}"
   toggle-monthly-yearly:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.sidebar}"
+    textColor: "{colors.text}"
     rounded: "{rounded.full}"
     padding: "4px"
   badge-promo:
-    backgroundColor: "{colors.brand-yellow}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.primary}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.full}"
     padding: "4px 10px"
   badge-tag-yellow:
-    backgroundColor: "{colors.surface-yellow}"
-    textColor: "{colors.yellow-dark}"
+    backgroundColor: "{colors.card-2-bg}"
+    textColor: "{colors.card-2-text}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.full}"
     padding: "4px 10px"
   badge-tag-purple:
-    backgroundColor: "{colors.surface-pricing-featured}"
-    textColor: "{colors.brand-blue}"
+    backgroundColor: "{colors.surface-hover}"
+    textColor: "{colors.link}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.full}"
     padding: "4px 10px"
   badge-tag-coral:
-    backgroundColor: "{colors.coral-light}"
-    textColor: "{colors.coral-dark}"
+    backgroundColor: "{colors.card-1-bg}"
+    textColor: "{colors.card-1-text}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.full}"
     padding: "4px 10px"
   badge-success:
-    backgroundColor: "{colors.success-accent}"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.full}"
     padding: "4px 10px"
   badge-discount:
-    backgroundColor: "{colors.brand-yellow}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.primary}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.sm}"
@@ -364,40 +350,40 @@ components:
     typography: "{typography.body-sm-medium}"
     padding: "{spacing.sm} {spacing.md}"
   comparison-table:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   comparison-row:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     padding: "{spacing.md} {spacing.lg}"
-    border: "0 0 1px {colors.hairline-soft} solid"
+    border: "0 0 1px {colors.border} solid"
   template-card:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xl}"
     padding: "{spacing.md}"
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   whiteboard-mockup:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xl}"
     padding: "0"
-    border: "1px solid {colors.hairline-soft}"
+    border: "1px solid {colors.border}"
     shadow: "rgba(5, 0, 56, 0.08) 0px 12px 32px -4px"
   faq-accordion-item:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.md}"
     padding: "{spacing.xl}"
-    border: "0 0 1px {colors.hairline} solid"
+    border: "0 0 1px {colors.border} solid"
   logo-wall-item:
     backgroundColor: "transparent"
-    textColor: "{colors.steel}"
+    textColor: "{colors.text-muted}"
     typography: "{typography.body-md-medium}"
     padding: "{spacing.lg}"
   hero-band-marketing:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     typography: "{typography.hero-display}"
     rounded: "0"
     padding: "{spacing.hero}"
@@ -407,29 +393,29 @@ components:
     rounded: "{rounded.feature}"
     padding: "{spacing.section}"
   industry-tile:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     rounded: "{rounded.xl}"
     padding: "{spacing.xl}"
-    border: "1px solid {colors.hairline-soft}"
+    border: "1px solid {colors.border}"
   capterra-badge:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
     typography: "{typography.caption}"
     rounded: "{rounded.md}"
     padding: "{spacing.sm} {spacing.md}"
-    border: "1px solid {colors.hairline}"
+    border: "1px solid {colors.border}"
   footer-region:
-    backgroundColor: "{colors.footer-bg}"
-    textColor: "{colors.on-dark}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
     typography: "{typography.body-sm}"
     padding: "{spacing.section} {spacing.xxl}"
   footer-link:
     backgroundColor: "transparent"
-    textColor: "{colors.on-dark-muted}"
+    textColor: "{colors.border-strong}"
     typography: "{typography.body-sm}"
     padding: "{spacing.xxs} 0"
   app-store-badge:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.primary}"
     typography: "{typography.caption-bold}"
     rounded: "{rounded.md}"
@@ -440,63 +426,56 @@ components:
 
 Miro positions itself as the AI-powered visual workspace through a confident, slightly playful brand voice. The homepage opens with a stark white canvas anchored by a small canary-yellow Miro wordmark in the top-left, a black-pill primary CTA "Get started free" and a secondary "Book a demo" outline pill — then dramatic real-Miro-board mockup imagery (sticky notes, kanban, mind maps) carries the visual weight. Across deeper surfaces, the system breaks open: pastel feature cards (rose, teal, coral, yellow) echo the actual sticky-note color palette of the live whiteboard product, and customer story cards reuse those tints to differentiate brand vignettes.
 
-Roobert PRO — Miro's custom display face — anchors every typographic surface, from the 80px hero display down to 11px micro labels. The face's slightly rounded, geometric character pairs naturally with the playful product photography and the friendly product positioning. Black-pill primary buttons (`{rounded.full}`) dominate marketing CTAs; the brand color, signature canary yellow ({colors.brand-yellow}), is reserved for the wordmark, top promo banners, and "yellow tag" feature pills — never as a primary CTA. The 4-tier pricing comparison (Free / Starter / Business / Enterprise) leads into the densest surface in the system: a feature comparison table that runs ~80 rows deep across multiple section dividers.
+Roobert PRO — Miro's custom display face — anchors every typographic surface, from the 80px hero display down to 11px micro labels. The face's slightly rounded, geometric character pairs naturally with the playful product photography and the friendly product positioning. Black-pill primary buttons (`{rounded.full}`) dominate marketing CTAs; the brand color, signature canary yellow ({colors.accent}), is reserved for the wordmark, top promo banners, and "yellow tag" feature pills — never as a primary CTA. The 4-tier pricing comparison (Free / Starter / Business / Enterprise) leads into the densest surface in the system: a feature comparison table that runs ~80 rows deep across multiple section dividers.
 
 **Key Characteristics:**
-- Stark white canvas + Miro wordmark in canary yellow ({colors.brand-yellow}) as the recognizable opening signature
+- Stark white canvas + Miro wordmark in canary yellow ({colors.accent}) as the recognizable opening signature
 - Black-pill primary CTAs ({colors.primary} + `{rounded.full}`) as the dominant interactive element
 - Pastel feature cards (yellow, rose, coral, teal, mint) that echo the actual sticky-note palette
 - Roobert PRO across every UI surface; geometric, slightly rounded character
 - Real Miro-board mockup imagery used as feature illustrations
 - 4-tier pricing card grid + dense feature comparison table
-- Massive dark footer ({colors.footer-bg}) with multi-column links + app-store badges
+- Massive dark footer ({colors.primary}) with multi-column links + app-store badges
 
 ## Colors
 
-> Source pages: miro.com/ (homepage), /pricing/ (4-tier comparison), /products/ai-workflows/ (AI product), /agile/ (vertical landing), /customers/ (story directory). Token coverage was identical across all five pages.
+> CoPage 고유 팔레트(숲과 라임). Forest green carries every primary action, lime is a small accent (wordmark tile, status dot), and the rest of the surface stays white with green-tinted greys.
 
-### Brand & Accent
-- **Miro Yellow** ({colors.brand-yellow}): The brand's recognizable canary yellow — wordmark color, top promo banner, "yellow tag" pills
-- **Yellow Deep** ({colors.brand-yellow-deep}): Darker variant for hover states and emphasis
-- **Yellow Light** ({colors.yellow-light}): Pale yellow background tint for tag chips
-- **Yellow Dark** ({colors.yellow-dark}): Yellow-tag text color (dark olive) for chip foreground
-- **Brand Blue** ({colors.brand-blue}): Action blue for inline links and featured-pricing-tier border
-- **Blue Pressed** ({colors.blue-pressed}): Pressed-state blue
-- **Brand Coral** ({colors.brand-coral}): Coral accent for warm callouts
-- **Coral Light** ({colors.coral-light}): Pale coral for feature card backgrounds
-- **Coral Dark** ({colors.coral-dark}): Coral-tag text color (deep wine)
-- **Brand Rose** ({colors.brand-rose}): Soft rose-pink for feature card variants
-- **Brand Teal** ({colors.brand-teal}): Brand teal
-- **Teal Light** ({colors.teal-light}): Pale teal for feature card backgrounds
-- **Moss Dark** ({colors.moss-dark}): Deep teal-green text color
-- **Brand Pink** ({colors.brand-pink}): Pale pink for soft callouts
-- **Brand Orange Light** ({colors.brand-orange-light}): Soft orange for feature card backgrounds
+### Core
+| Token | Value | Use |
+|---|---|---|
+| `{colors.bg}` | #FFFFFF | Page background, cards |
+| `{colors.sidebar}` | #F3F6F2 | Sidebar, panel backgrounds, inner boxes |
+| `{colors.surface-hover}` | #E6EEE3 | List-row hover, selected page, active menu item |
+| `{colors.border}` | #E2E8E0 | Default dividers and card borders |
+| `{colors.border-strong}` | #C9D3C5 | Strong dividers, input borders |
+| `{colors.text}` | #1B2420 | Body and headings |
+| `{colors.text-muted}` | #5F6B64 | Secondary text, hints, section labels, placeholders |
+| `{colors.primary}` | #1F4D3A | Primary buttons (+ 새 페이지 etc.), focus ring |
+| `{colors.primary-hover}` | #163A2B | Primary button hover and pressed |
+| `{colors.on-primary}` | #FFFFFF | Text on primary buttons |
+| `{colors.accent}` | #B8E04A | Wordmark tile, small accent dots |
+| `{colors.on-accent}` | #1F4D3A | Wordmark letter "C" |
+| `{colors.link}` | #2C6E4F | Links, text buttons, mentions |
 
-### Surface
-- **Canvas White** ({colors.canvas}): Page background and primary card surface
-- **Surface** ({colors.surface}): Subtle section backgrounds, search-pill rest
-- **Surface Soft** ({colors.surface-soft}): Quieter section divisions
-- **Surface Yellow** ({colors.surface-yellow}): Pale yellow-tinted surface for tag chip
-- **Surface Pricing Featured** ({colors.surface-pricing-featured}): Pale lavender for featured pricing tier
-- **Hairline** ({colors.hairline}): 1px borders and primary dividers
-- **Hairline Soft** ({colors.hairline-soft}): Quieter table-row dividers
-- **Hairline Strong** ({colors.hairline-strong}): Stronger 1px border for inputs
+### Feature cards
+Card titles and descriptions use the card's own text color; never black or grey on a tinted card.
 
-### Text
-- **Ink Deep** ({colors.ink-deep}): Headlines on lighter feature cards
-- **Ink** ({colors.ink}): Primary headlines and body text
-- **Charcoal** ({colors.charcoal}): Body emphasis text
-- **Slate** ({colors.slate}): Secondary text, metadata
-- **Steel** ({colors.steel}): Tertiary text, footer links
-- **Stone** ({colors.stone}): Captions, muted labels
-- **Muted** ({colors.muted}): Disabled labels, input placeholders
-- **On Dark** ({colors.on-dark}): White text on dark surfaces
-- **On Dark Muted** ({colors.on-dark-muted}): Reduced-opacity white on dark
+| Card | Background | Text |
+|---|---|---|
+| card-1 ("블록으로 쓰기") | `{colors.card-1-bg}` #E6F2DC | `{colors.card-1-text}` #2C5A1E |
+| card-2 ("함께 편집하기") | `{colors.card-2-bg}` #FFF0D4 | `{colors.card-2-text}` #7A4B00 |
+| card-3 ("기록 되돌리기") | `{colors.card-3-bg}` #E1EEF3 | `{colors.card-3-text}` #1D4A5C |
 
-### Semantic
-- **Success Accent** ({colors.success-accent}): Confirmation/success indicator green
-- **Brand Red** ({colors.brand-red}): Soft red for error backgrounds
-- **Brand Red Dark** ({colors.brand-red-dark}): Stronger red for error borders
+### Functional (palette-independent)
+These keep their meaning regardless of the palette and must not be re-themed.
+- **Comment highlight** `{colors.comment-bg}` #FFF3C4 with `{colors.comment-line}` #F5C518 underline
+- **Danger** `{colors.danger}` #B42318 text on `{colors.danger-bg}` #FBD4D4, border `{colors.danger-border}` #E3C5C5
+- **Warning** `{colors.warning-bg}` #FFFBEB with `{colors.warning-border}` #F5C26B
+- **Collaborator cursors**: the 12 user-selectable colors from the backend `CursorColors` (frontend `--peer-color`) are user data, not tokens
+
+### Contrast (WCAG)
+Button text 9.6:1, body 15.9:1, muted text 5.5:1, card titles 6.5:1+, links 6.0:1, wordmark letter on lime 6.3:1. Every text pair meets AA (4.5:1 body, 3:1 large text).
 
 ## Typography
 
@@ -555,7 +534,7 @@ The system runs predominantly flat with strategic depth on hero mockups.
 
 | Level | Treatment | Use |
 |---|---|---|
-| 0 (flat) | No shadow; `{colors.hairline-soft}` border | Default cards, table rows, form inputs |
+| 0 (flat) | No shadow; `{colors.border}` border | Default cards, table rows, form inputs |
 | 1 (subtle) | `rgba(5, 0, 56, 0.04) 0px 1px 2px 0px` | Subtle hover-elevated tiles |
 | 2 (card) | `rgba(5, 0, 56, 0.06) 0px 4px 12px 0px` | Standard feature cards |
 | 3 (mockup) | `rgba(5, 0, 56, 0.08) 0px 12px 32px -4px` | Hero whiteboard mockup framing |
@@ -596,61 +575,61 @@ The system runs predominantly flat with strategic depth on hero mockups.
 
 **`button-primary`** — Black pill primary CTA, the dominant action ("Get started free").
 - Background `{colors.primary}`, text `{colors.on-primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
-- Pressed state `button-primary-pressed` lifts to `{colors.charcoal}`.
-- Disabled state `button-primary-disabled` uses `{colors.hairline}` background and `{colors.muted}` text.
+- Pressed state `button-primary-pressed` lifts to `{colors.primary-hover}`.
+- Disabled state `button-primary-disabled` uses `{colors.border}` background and `{colors.text-muted}` text.
 
 **`button-yellow`** — Brand-yellow pill for moments of brand emphasis.
-- Background `{colors.brand-yellow}`, text `{colors.primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
+- Background `{colors.accent}`, text `{colors.primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
 
 **`button-blue`** — Brand-blue pill for inline action callouts.
-- Background `{colors.brand-blue}`, text `{colors.on-primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
+- Background `{colors.link}`, text `{colors.on-primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
 
 **`button-secondary`** — Outlined pill for secondary actions ("Book a demo").
-- Background transparent, text `{colors.ink}`, border `1px solid {colors.hairline-strong}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
+- Background transparent, text `{colors.text}`, border `1px solid {colors.border-strong}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
 
 **`button-on-dark`** — White pill for dark CTA banners.
-- Background `{colors.on-dark}`, text `{colors.primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
+- Background `{colors.on-primary}`, text `{colors.primary}`, typography `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.full}`.
 
 **`button-ghost`** — Quieter rectangular ghost button.
-- Background transparent, text `{colors.ink}`, typography `{typography.button-md}`, padding `8px 12px`, rounded `{rounded.md}`.
+- Background transparent, text `{colors.text}`, typography `{typography.button-md}`, padding `8px 12px`, rounded `{rounded.md}`.
 
 **`button-link`** — Inline text link.
-- Background transparent, text `{colors.brand-blue}`, typography `{typography.body-sm-medium}`, padding `0`.
+- Background transparent, text `{colors.link}`, typography `{typography.body-sm-medium}`, padding `0`.
 
 **`button-icon-circular`** — 36×36px circular utility button.
-- Background `{colors.canvas}`, text `{colors.ink}`, border `1px solid {colors.hairline}`, rounded `{rounded.full}`.
+- Background `{colors.bg}`, text `{colors.text}`, border `1px solid {colors.border}`, rounded `{rounded.full}`.
 
 ### Cards & Containers
 
 **`card-base`** — Standard content card.
-- Background `{colors.canvas}`, rounded `{rounded.xl}`, padding `{spacing.xl}`, border `1px solid {colors.hairline-soft}`.
+- Background `{colors.bg}`, rounded `{rounded.xl}`, padding `{spacing.xl}`, border `1px solid {colors.border}`.
 
 **`card-feature`** — White feature card with larger 28px corners.
-- Background `{colors.canvas}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`, border `1px solid {colors.hairline-soft}`.
+- Background `{colors.bg}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`, border `1px solid {colors.border}`.
 
 **`card-feature-yellow`** — Pastel-yellow feature card.
-- Background `{colors.brand-yellow}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
+- Background `{colors.accent}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
 
 **`card-feature-coral`** — Pastel-coral feature card variant.
-- Background `{colors.coral-light}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
+- Background `{colors.card-1-bg}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
 
 **`card-feature-teal`** — Pastel-teal feature card variant.
-- Background `{colors.teal-light}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
+- Background `{colors.card-2-bg}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
 
 **`card-feature-rose`** — Pastel-rose feature card variant.
-- Background `{colors.rose-light}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
+- Background `{colors.card-3-bg}`, text `{colors.primary}`, rounded `{rounded.xxxl}`, padding `{spacing.xxl}`.
 
 **`card-customer-story`** — Customer story card.
-- Background `{colors.canvas}`, rounded `{rounded.xxxl}`, padding `0` (image fills the card), border `1px solid {colors.hairline-soft}`.
+- Background `{colors.bg}`, rounded `{rounded.xxxl}`, padding `0` (image fills the card), border `1px solid {colors.border}`.
 
 **`card-stat`** — Stat-row cell for "100M+ users".
-- Background transparent, text `{colors.ink}`, typography `{typography.stat-display}`, padding `{spacing.lg}`.
+- Background transparent, text `{colors.text}`, typography `{typography.stat-display}`, padding `{spacing.lg}`.
 
 **`pricing-card`** — Standard pricing tier card.
-- Background `{colors.canvas}`, rounded `{rounded.xl}`, padding `{spacing.xxl}`, border `1px solid {colors.hairline}`.
+- Background `{colors.bg}`, rounded `{rounded.xl}`, padding `{spacing.xxl}`, border `1px solid {colors.border}`.
 
 **`pricing-card-featured`** — Featured pricing tier (Business — lavender background + blue border).
-- Background `{colors.surface-pricing-featured}`, rounded `{rounded.xl}`, padding `{spacing.xxl}`, border `2px solid {colors.brand-blue}`.
+- Background `{colors.surface-hover}`, rounded `{rounded.xl}`, padding `{spacing.xxl}`, border `2px solid {colors.link}`.
 
 **`pricing-card-enterprise`** — Dark-canvas enterprise tier card.
 - Background `{colors.primary}`, text `{colors.on-primary}`, rounded `{rounded.xl}`, padding `{spacing.xxl}`.
@@ -658,45 +637,45 @@ The system runs predominantly flat with strategic depth on hero mockups.
 ### Inputs & Forms
 
 **`text-input`** — Standard text field.
-- Background `{colors.canvas}`, text `{colors.ink}`, border `1px solid {colors.hairline-strong}`, rounded `{rounded.md}`, padding `{spacing.sm} {spacing.md}`, height 44px.
+- Background `{colors.bg}`, text `{colors.text}`, border `1px solid {colors.border-strong}`, rounded `{rounded.md}`, padding `{spacing.sm} {spacing.md}`, height 44px.
 
 **`text-input-focused`** — Activated state.
-- Border switches to `2px solid {colors.brand-blue}`.
+- Border switches to `2px solid {colors.primary}`.
 
 **`search-pill`** — Search bar.
-- Background `{colors.surface}`, text `{colors.steel}`, typography `{typography.body-sm}`, rounded `{rounded.md}`, height 40px, border `1px solid {colors.hairline}`.
+- Background `{colors.sidebar}`, text `{colors.text-muted}`, typography `{typography.body-sm}`, rounded `{rounded.md}`, height 40px, border `1px solid {colors.border}`.
 
 **`filter-dropdown`** — Pill-shaped filter dropdown ("Company use" / "Industry" / "Use case").
-- Background `{colors.canvas}`, text `{colors.ink}`, typography `{typography.body-sm-medium}`, rounded `{rounded.full}`, padding `{spacing.xs} {spacing.md}`, border `1px solid {colors.hairline-strong}`.
+- Background `{colors.bg}`, text `{colors.text}`, typography `{typography.body-sm-medium}`, rounded `{rounded.full}`, padding `{spacing.xs} {spacing.md}`, border `1px solid {colors.border-strong}`.
 
 ### Tabs
 
 **`pill-tab`** + **`pill-tab-active`** — Pill-style tab nav.
-- Inactive: background `{colors.canvas}`, text `{colors.steel}`, border `1px solid {colors.hairline}`, padding `{spacing.xs} {spacing.md}`, rounded `{rounded.full}`.
+- Inactive: background `{colors.bg}`, text `{colors.text-muted}`, border `1px solid {colors.border}`, padding `{spacing.xs} {spacing.md}`, rounded `{rounded.full}`.
 - Active: background `{colors.primary}`, text `{colors.on-primary}`.
 
 **`toggle-monthly-yearly`** — Two-state pill toggle (Monthly / Annual on pricing).
-- Background `{colors.surface}`, rounded `{rounded.full}`, padding `4px`.
+- Background `{colors.sidebar}`, rounded `{rounded.full}`, padding `4px`.
 
 ### Badges & Status
 
 **`badge-promo`** — Yellow promo banner badge.
-- Background `{colors.brand-yellow}`, text `{colors.primary}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
+- Background `{colors.accent}`, text `{colors.primary}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
 
 **`badge-tag-yellow`** — Soft-yellow feature tag chip ("Yellow" tag on AI Workflows page).
-- Background `{colors.surface-yellow}`, text `{colors.yellow-dark}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
+- Background `{colors.card-2-bg}`, text `{colors.card-2-text}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
 
 **`badge-tag-purple`** — Lavender feature tag chip ("AI agent" tag).
-- Background `{colors.surface-pricing-featured}`, text `{colors.brand-blue}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
+- Background `{colors.surface-hover}`, text `{colors.link}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
 
 **`badge-tag-coral`** — Coral feature tag chip variant.
-- Background `{colors.coral-light}`, text `{colors.coral-dark}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
+- Background `{colors.card-1-bg}`, text `{colors.card-1-text}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
 
 **`badge-success`** — Green success indicator.
-- Background `{colors.success-accent}`, text `{colors.on-primary}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
+- Background `{colors.primary}`, text `{colors.on-primary}`, typography `{typography.caption-bold}`, rounded `{rounded.full}`, padding `4px 10px`.
 
 **`badge-discount`** — Yellow rectangular discount pill ("Save 15%").
-- Background `{colors.brand-yellow}`, text `{colors.primary}`, typography `{typography.caption-bold}`, rounded `{rounded.sm}`, padding `2px 6px`.
+- Background `{colors.accent}`, text `{colors.primary}`, typography `{typography.caption-bold}`, rounded `{rounded.sm}`, padding `2px 6px`.
 
 **`promo-banner`** — Sticky black promo strip ABOVE the top nav.
 - Background `{colors.primary}`, text `{colors.on-primary}`, typography `{typography.body-sm-medium}`, padding `{spacing.sm} {spacing.md}`. Carries inline yellow "GET YOUR SPOT" pill.
@@ -704,62 +683,62 @@ The system runs predominantly flat with strategic depth on hero mockups.
 ### Tables
 
 **`comparison-table`** — Pricing feature comparison table.
-- Background `{colors.canvas}`, text `{colors.ink}`, typography `{typography.body-sm}`, rounded `{rounded.md}`, border `1px solid {colors.hairline}`.
+- Background `{colors.bg}`, text `{colors.text}`, typography `{typography.body-sm}`, rounded `{rounded.md}`, border `1px solid {colors.border}`.
 
 **`comparison-row`** — Individual feature row.
-- Background `{colors.canvas}`, text `{colors.ink}`, padding `{spacing.md} {spacing.lg}`, bottom border `1px solid {colors.hairline-soft}`.
+- Background `{colors.bg}`, text `{colors.text}`, padding `{spacing.md} {spacing.lg}`, bottom border `1px solid {colors.border}`.
 
 ### Documentation Components
 
 **`whiteboard-mockup`** — Real Miro-board UI rendered as feature illustration.
-- Background `{colors.canvas}`, rounded `{rounded.xl}`, border `1px solid {colors.hairline-soft}`, shadow `rgba(5, 0, 56, 0.08) 0px 12px 32px -4px`.
+- Background `{colors.bg}`, rounded `{rounded.xl}`, border `1px solid {colors.border}`, shadow `rgba(5, 0, 56, 0.08) 0px 12px 32px -4px`.
 
 **`template-card`** — Template thumbnail card.
-- Background `{colors.canvas}`, rounded `{rounded.xl}`, padding `{spacing.md}`, border `1px solid {colors.hairline}`.
+- Background `{colors.bg}`, rounded `{rounded.xl}`, padding `{spacing.md}`, border `1px solid {colors.border}`.
 
 **`industry-tile`** — Industry-vertical tile.
-- Background `{colors.canvas}`, rounded `{rounded.xl}`, padding `{spacing.xl}`, border `1px solid {colors.hairline-soft}`.
+- Background `{colors.bg}`, rounded `{rounded.xl}`, padding `{spacing.xl}`, border `1px solid {colors.border}`.
 
 **`faq-accordion-item`** — FAQ panel item.
-- Background `{colors.canvas}`, rounded `{rounded.md}`, padding `{spacing.xl}`, bottom border `1px solid {colors.hairline}`.
+- Background `{colors.bg}`, rounded `{rounded.md}`, padding `{spacing.xl}`, bottom border `1px solid {colors.border}`.
 
 **`logo-wall-item`** — Customer logo wordmark cell.
-- Background transparent, text `{colors.steel}`, typography `{typography.body-md-medium}`, padding `{spacing.lg}`.
+- Background transparent, text `{colors.text-muted}`, typography `{typography.body-md-medium}`, padding `{spacing.lg}`.
 
 **`capterra-badge`** — Review/rating badge in the footer.
-- Background `{colors.canvas}`, text `{colors.ink}`, typography `{typography.caption}`, rounded `{rounded.md}`, padding `{spacing.sm} {spacing.md}`, border `1px solid {colors.hairline}`.
+- Background `{colors.bg}`, text `{colors.text}`, typography `{typography.caption}`, rounded `{rounded.md}`, padding `{spacing.sm} {spacing.md}`, border `1px solid {colors.border}`.
 
 **`app-store-badge`** — App store / Google Play download pill.
-- Background `{colors.canvas}`, text `{colors.primary}`, typography `{typography.caption-bold}`, rounded `{rounded.md}`, padding `{spacing.sm} {spacing.md}`.
+- Background `{colors.bg}`, text `{colors.primary}`, typography `{typography.caption-bold}`, rounded `{rounded.md}`, padding `{spacing.sm} {spacing.md}`.
 
 ### Navigation
 
 **Top Navigation (Marketing)** — Sticky white bar with yellow Miro wordmark + horizontal links + right-side CTAs.
-- Background `{colors.canvas}`, height ~64px.
+- Background `{colors.bg}`, height ~64px.
 - Left: Yellow square Miro wordmark + horizontal link list (Product, Solutions, Resources).
 - Right: "Login / Pricing / Contact sales" links + black-pill "Get started free".
 
 ### Signature Components
 
 **`hero-band-marketing`** — Marketing hero band.
-- Background `{colors.canvas}`, padding `{spacing.hero}`.
+- Background `{colors.bg}`, padding `{spacing.hero}`.
 - Layout: centered headline in `{typography.hero-display}`, centered subtitle, centered button row, then whiteboard mockup illustration below.
 
 **`cta-banner-dark`** — Dark CTA banner at the bottom of feature pages.
 - Background `{colors.primary}`, text `{colors.on-primary}`, rounded `{rounded.feature}`, padding `{spacing.section}`. Centered headline + subtitle + `button-on-dark` "Get started free".
 
 **`footer-region`** — Massive multi-column dark footer.
-- Background `{colors.footer-bg}`, padding `{spacing.section} {spacing.xxl}`.
+- Background `{colors.primary}`, padding `{spacing.section} {spacing.xxl}`.
 - 6-column link grid (Product / Solutions / Tools / Resources / Company / Plans & Pricing).
-- Section headings in `{typography.body-md-medium}` `{colors.on-dark}`.
+- Section headings in `{typography.body-md-medium}` `{colors.on-primary}`.
 
 **`footer-link`** — Individual link in the footer.
-- Background transparent, text `{colors.on-dark-muted}`, typography `{typography.body-sm}`, padding `{spacing.xxs} 0`.
+- Background transparent, text `{colors.border-strong}`, typography `{typography.body-sm}`, padding `{spacing.xxs} 0`.
 
 ## Do's and Don'ts
 
 ### Do
-- Reserve `{colors.brand-yellow}` for the wordmark, top promo banner, and "yellow tag" chips
+- Reserve `{colors.accent}` for the wordmark, top promo banner, and "yellow tag" chips
 - Use `{colors.primary}` (black) as the dominant CTA on all surfaces
 - Pair pastel feature cards (yellow, rose, coral, teal) with white feature cards in the same viewport
 - Apply `{rounded.full}` to every button, every pill tab, every status badge
@@ -768,7 +747,7 @@ The system runs predominantly flat with strategic depth on hero mockups.
 - Maintain Roobert PRO across every UI surface
 
 ### Don't
-- Don't use `{colors.brand-yellow}` on standard CTAs or large background surfaces
+- Don't use `{colors.accent}` on standard CTAs or large background surfaces
 - Don't introduce additional accent colors beyond yellow + brand pastels
 - Don't soften corners on buttons; the pill is a brand signature
 - Don't reduce hero leading below 1.05
@@ -813,7 +792,7 @@ The system runs predominantly flat with strategic depth on hero mockups.
 3. Run `npx @google/design.md lint DESIGN.md` after edits
 4. Add new variants as separate `components:` entries
 5. Default to `{typography.body-md}` for body and `{typography.subtitle}` for emphasis
-6. Keep `{colors.brand-yellow}` confined to wordmark, promo banner, and yellow-tag chips
+6. Keep `{colors.accent}` confined to wordmark, promo banner, and yellow-tag chips
 7. Pill-shaped buttons (`{rounded.full}`) always
 8. When showing the product, use a real Miro-board mockup with sticky-note color tints
 
