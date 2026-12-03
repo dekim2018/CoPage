@@ -125,52 +125,94 @@ onMounted(() => run(load))
 </template>
 
 <style scoped>
+/* card-base */
 .versions {
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
-  margin: 8px 0;
+  display: grid;
+  gap: var(--space-md);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  margin: 0 0 var(--space-md);
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-card);
 }
 
 .versions header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.name {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.name input {
+  flex: 1;
+  min-width: 0;
 }
 
 .versions ul {
   list-style: none;
   padding: 0;
-  max-height: 240px;
+  max-height: 280px;
   overflow-y: auto;
+  display: grid;
+  gap: var(--space-xxs);
 }
 
 .versions li {
   display: flex;
-  gap: 8px;
-  padding: 4px 6px;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: baseline;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
+  font-size: 14px;
+  color: var(--color-slate);
+}
+
+.versions li:hover {
+  background: var(--color-surface);
+}
+
+.versions li strong {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .versions li.active {
-  background: #eef2ff;
+  background: var(--color-surface-pricing-featured);
 }
 
 .editors {
-  color: #888;
+  color: var(--color-stone);
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .preview {
-  border-top: 1px solid #eee;
-  margin-top: 8px;
-  padding-top: 8px;
+  display: grid;
+  gap: var(--space-xxs);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  justify-items: start;
+}
+
+.preview p {
+  font-size: 14px;
 }
 
 .preview .title {
-  font-weight: bold;
-  font-size: 1.2em;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
 }
 
 .preview .heading {
-  font-weight: bold;
+  font-weight: 500;
 }
 </style>

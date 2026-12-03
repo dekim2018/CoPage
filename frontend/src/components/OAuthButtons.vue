@@ -46,18 +46,28 @@ onMounted(async () => {
 .oauth {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 12px 0;
-  max-width: 320px;
+  gap: var(--space-xs);
 }
 
+/* button-secondary 모양의 링크 */
 .oauth-button {
   display: block;
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-full);
   text-align: center;
-  color: inherit;
-  text-decoration: none;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color var(--ease);
+}
+
+.oauth-button:hover {
+  background: var(--color-surface);
+}
+
+.oauth-button:active {
+  background: var(--color-hairline-soft);
 }
 </style>

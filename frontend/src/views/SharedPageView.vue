@@ -28,7 +28,7 @@ onMounted(async () => {
 
 <style scoped>
 .shared {
-  max-width: 860px;
-  margin: 24px auto;
+  max-width: 920px;
+  padding: var(--space-xxl) 0;
 }
 </style>

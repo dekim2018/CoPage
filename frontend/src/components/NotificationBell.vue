@@ -74,40 +74,59 @@ onBeforeUnmount(() => disconnect?.())
 <style scoped>
 .bell {
   position: relative;
-  margin-bottom: 8px;
 }
 
+.bell > button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-color: var(--color-hairline);
+  background: var(--color-canvas);
+}
+
+/* badge-tag-coral */
 .badge {
   display: inline-block;
-  min-width: 18px;
-  padding: 0 4px;
-  border-radius: 9px;
-  background: #e5484d;
-  color: #fff;
-  font-size: 0.8em;
+  min-width: 24px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--color-coral-light);
+  color: var(--color-coral-dark);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .inbox {
   position: absolute;
   z-index: 30;
-  width: 280px;
-  max-height: 320px;
+  width: 320px;
+  max-height: 360px;
   overflow-y: auto;
-  margin: 4px 0;
-  padding: 4px 0;
+  margin: var(--space-xs) 0 0;
+  padding: var(--space-xxs);
   list-style: none;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  font-size: 14px;
 }
 
 .inbox li {
-  padding: 6px 10px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
+  color: var(--color-charcoal);
+}
+
+.inbox li:hover {
+  background: var(--color-surface);
 }
 
 .inbox li.unread {
-  background: #f5f8ff;
+  background: var(--color-surface-pricing-featured);
 }
 </style>
