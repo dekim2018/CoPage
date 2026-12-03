@@ -3,9 +3,12 @@
 여러 사람이 한 페이지를 동시에 고쳐도 모두 같은 결과를 보는 **블록 기반 협업 문서 서비스**입니다. (노션과 비슷한 편집기 + 구글 문서식 동시 편집)
 동시 편집 충돌은 Yjs 같은 라이브러리를 쓰지 않고, **서버 주도 OT(Operational Transformation)를 Java 로 직접 구현**해서 풀었습니다.
 
-**[시연 영상](docs/demo/copage-demo.mp4)** | **[성능 실측](#성능-목표와-실측)** | **[결정 기록 (ADR 18개)](docs/adr/README.md)** | **[전체 문서](docs/README.md)** | **[실행 방법](#실행-방법)**
+<p align="center">
+  <img src="docs/images/copage-main.png" alt="CoPage 첫 화면" width="49%" />
+  <img src="docs/images/copage-write.png" alt="CoPage 편집 화면" width="49%" />
+</p>
 
-<!-- 화면 캡처를 넣을 자리: 두 사람이 같은 페이지를 동시에 편집하는 화면 (예: docs/images/copage-main.png) -->
+**[시연 영상](docs/demo/copage-demo.mp4)** | **[성능 실측](#성능-목표와-실측)** | **[결정 기록 (ADR 18개)](docs/adr/README.md)** | **[전체 문서](docs/README.md)** | **[실행 방법](#실행-방법)**
 
 ## 한눈에 보기
 
