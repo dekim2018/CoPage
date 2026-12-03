@@ -5,7 +5,12 @@
 
 **[시연 영상](docs/demo/copage-demo.mp4)** | **[성능 실측](#성능-목표와-실측)** | **[결정 기록 (ADR 18개)](docs/adr/README.md)** | **[전체 문서](docs/README.md)** | **[실행 방법](#실행-방법)**
 
-<!-- 화면 캡처를 넣을 자리: 두 사람이 같은 페이지를 동시에 편집하는 화면 (예: docs/images/copage-main.png) -->
+<p align="center">
+  <img src="docs/images/copage-main.png" alt="CoPage 첫 화면" width="720" />
+</p>
+<p align="center">
+  <img src="docs/images/copage-write.png" alt="CoPage 편집 화면" width="720" />
+</p>
 
 ## 한눈에 보기
 
